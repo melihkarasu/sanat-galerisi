@@ -2,66 +2,36 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Global Sanat Galerisi</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a855f7' stroke='%2344403c' stroke-width='1.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='-apple-system,BlinkMacSystemFont,Inter,sans-serif' font-weight='800' font-size='13' letter-spacing='-0.5'%3EMK%3C/text%3E%3C/svg%3E">
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-<link rel="stylesheet" href="css/mistral-theme.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Global Sanat Galerisi — VibeCodedApps Standalone</title>
+  <!-- Self-Hosted Local Fonts (KVKK m.9 & GDPR Art. 44 — Zero External Font CDN) -->
+  <link rel="stylesheet" href="vendor/fonts/fonts.css">
+  <!-- Precompiled Tailwind CSS + MK Studio Mistral Theme -->
+  <link rel="stylesheet" href="css/tailwind.min.css">
+  <link rel="stylesheet" href="css/mistral-theme.css">
   <link rel="stylesheet" href="css/app.css">
-  <style>
-    :root {
-      --mistral-ink: #1c1917;
-      --mistral-slate: #78716c;
-      --mistral-stone: #a8a29e;
-      --mistral-hairline: #e7e5e4;
-      --mistral-cream: #f5f5f4;
-      --mistral-cream-deeper: #e7e5e4;
-      --mistral-cream-light: #fafaf9;
-      --mistral-beige-deep: #d6d3d1;
-      --mistral-orange: #fa520f;
-      --mistral-orange-deep: #e04400;
-      --mistral-canvas: #0f172a;
-    }
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #fafaf9;
-      color: var(--mistral-ink);
-    }
-    h1, h2, h3, .font-editorial {
-      font-family: 'Newsreader', serif;
-    }
-    .font-mono {
-      font-family: 'JetBrains Mono', monospace;
-    }
-    .bg-mistral-cream { background-color: var(--mistral-cream); }
-    .bg-mistral-cream-light { background-color: var(--mistral-cream-light); }
-    .bg-mistral-cream-deeper { background-color: var(--mistral-cream-deeper); }
-    .text-mistral-ink { color: var(--mistral-ink); }
-    .text-mistral-slate { color: var(--mistral-slate); }
-    .text-mistral-stone { color: var(--mistral-stone); }
-    .text-mistral-orange { color: var(--mistral-orange); }
-    .border-mistral-hairline { border-color: var(--mistral-hairline); }
-    .border-mistral-beige-deep { border-color: var(--mistral-beige-deep); }
-    .border-mistral-orange { border-color: var(--mistral-orange); }
-  </style>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231E2028'/%3E%3Cstop offset='100%25' stop-color='%23090A0F'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='40' height='40' rx='10' fill='url(%23bg)' stroke='%232E323E' stroke-width='1.5'/%3E%3Cpath d='M7.5 27.5V12.5H10.6L14.5 20.2L18.4 12.5H21.5V27.5H18.6V17.6L15.4 23.8H13.6L10.4 17.6V27.5H7.5Z' fill='%23FFFFFF'/%3E%3Cpath d='M24.2 27.5V12.5H27.2V19.2L32.8 12.5H36.5L30.5 19.4L36.8 27.5H33.1L28.4 21.3L27.2 22.7V27.5H24.2Z' fill='%23FFFFFF'/%3E%3Ccircle cx='35.2' cy='9.2' r='2' fill='%23FA520F'/%3E%3C/svg%3E">
+  <script>
+    window.__VIBE_STANDALONE__ = true;
+    window.__VIBE_APP_ID__ = "sanat-galerisi";
+  </script>
+  <script src="js/vibe-runtime.js"></script>
 </head>
-<body class="p-4 sm:p-8">
-  <div class="max-w-6xl mx-auto">
-    <div class="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<body class="bg-mistral-canvas text-mistral-ink min-h-screen flex flex-col antialiased selection:bg-mistral-orange selection:text-white">
+  <main class="flex-1 max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 w-full">
+<div class="vibe-page-header mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div class="flex items-center gap-3">
-            </div>
-          <h1 class="text-3xl font-extrabold tracking-tight mt-1 text-mistral-ink flex items-center gap-2">
-            <span>🎨</span> Global Sanat Galerisi
-          </h1>
+            
+            <span class="px-2.5 py-0.5 rounded-full bg-orange-50 border border-orange-200 text-mistral-orange text-[11px] font-mono font-bold">Sanat & Edebiyat</span>
+          </div>
+          <div class="flex items-center gap-3.5 mt-2"><span class="vibe-header-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></span><h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-mistral-ink font-editorial">Global Sanat Galerisi</h1></div>
           <p class="text-mistral-slate text-sm mt-0.5">
             The Metropolitan Museum of Art (The Met) dijital arşivi ile yüksek çözünürlüklü küratörlük ve fırça detayları.
           </p>
         </div>
 
         <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white border border-mistral-hairline text-xs text-mistral-slate">
-          <span class="w-2 h-2 rounded-full bg-purple-400"></span>
           <span>The Met Digital Archive • Public Domain</span>
         </div>
       </div>
@@ -79,7 +49,7 @@
           <div class="lg:col-span-5 p-6 sm:p-8 space-y-4">
             <div class="flex items-center gap-2">
               <span class="px-2.5 py-0.5 rounded-full bg-purple-500/20 border border-purple-500/40 text-purple-300 text-[10px] font-bold uppercase tracking-wider">
-                👑 Günün Başyapıtı
+                Günün Başyapıtı
               </span>
               <span id="hero-date" class="text-xs text-mistral-slate font-mono">1889</span>
             </div>
@@ -99,10 +69,10 @@
 
             <div class="pt-2 flex flex-wrap items-center gap-3">
               <button onclick="openDeepZoomModal(436535)" class="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs transition shadow-lg shadow-purple-500/20 flex items-center gap-2">
-                <span>🔍</span> Fırça Detaylarını İncele
+                <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span> Fırça Detaylarını İncele
               </button>
               <button onclick="quickSaveArt(436535, 'Wheat Field with Cypresses', 'Vincent van Gogh', 'https://images.metmuseum.org/CRDImages/ep/web-large/DP-42549-001.jpg', '1889')" class="px-4 py-2.5 rounded-xl bg-white hover:bg-mistral-cream border border-mistral-hairline text-xs font-semibold text-mistral-ink transition">
-                🔖 Koleksiyonuma Ekle
+                Koleksiyonuma Ekle
               </button>
             </div>
           </div>
@@ -115,28 +85,28 @@
           <label class="block text-xs font-semibold uppercase tracking-wider text-mistral-slate mb-2">Usta Sanatçılar ve Akımlar</label>
           <div class="flex flex-wrap gap-2" id="artist-filter-buttons">
             <button onclick="fetchArtworks('Van Gogh', 'artist')" class="filter-btn active px-3 py-1.5 rounded-xl text-xs font-semibold bg-purple-600 text-white transition flex items-center gap-1.5 shadow">
-              <span>🌻</span> Van Gogh
+              <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span> Van Gogh
             </button>
             <button onclick="fetchArtworks('Claude Monet', 'artist')" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-mistral-hairline text-mistral-slate hover:text-white transition flex items-center gap-1.5">
-              <span>🪷</span> Claude Monet
+              <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span> Claude Monet
             </button>
             <button onclick="fetchArtworks('Rembrandt', 'artist')" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-mistral-hairline text-mistral-slate hover:text-white transition flex items-center gap-1.5">
-              <span>🎨</span> Rembrandt
+              <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span> Rembrandt
             </button>
             <button onclick="fetchArtworks('Hokusai', 'artist')" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-mistral-hairline text-mistral-slate hover:text-white transition flex items-center gap-1.5">
-              <span>🌊</span> Hokusai
+              <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg></span> Hokusai
             </button>
             <button onclick="fetchArtworks('Edgar Degas', 'artist')" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-mistral-hairline text-mistral-slate hover:text-white transition flex items-center gap-1.5">
-              <span>🩰</span> Edgar Degas
+              <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span> Edgar Degas
             </button>
             <button onclick="fetchArtworks('Cezanne', 'artist')" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-mistral-hairline text-mistral-slate hover:text-white transition flex items-center gap-1.5">
-              <span>🍎</span> Cézanne
+              <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span> Cézanne
             </button>
             <button onclick="fetchArtworks('Vermeer', 'artist')" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-mistral-hairline text-mistral-slate hover:text-white transition flex items-center gap-1.5">
-              <span>🏛️</span> Vermeer
+              <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></span> Vermeer
             </button>
             <button onclick="fetchArtworks('Renaissance', 'keyword')" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-mistral-hairline text-mistral-slate hover:text-white transition flex items-center gap-1.5">
-              <span>📜</span> Rönesans
+              <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span> Rönesans
             </button>
           </div>
         </div>
@@ -145,7 +115,7 @@
         <div class="pt-3 border-t border-mistral-hairline flex flex-col sm:flex-row gap-3">
           <div class="relative flex-1">
             <input type="text" id="input-art-search" placeholder="Sanatçı, tablo veya tema arayın (Örn: Portrait, Landscape, Sunflowers)..." onkeyup="if(event.key==='Enter') searchArt()" class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-mistral-hairline text-sm text-mistral-ink placeholder-slate-500 focus:border-purple-400 focus:outline-none">
-            <span class="absolute left-3.5 top-3 text-mistral-stone text-sm">🔍</span>
+            <span class="absolute left-3.5 top-3 text-mistral-stone text-sm"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
           </div>
           <button onclick="searchArt()" class="px-5 py-2.5 rounded-xl text-mistral-ink font-boldbg-mistral-cream-light hover:bg-mistral-cream-deeper text-mistral-ink font-bold font-semibold text-xs transition">
             Eser Ara
@@ -156,7 +126,7 @@
       <!-- 3. ESERLER LİSTESİ BAŞLIĞI -->
       <div class="mb-4 flex items-center justify-between">
         <h2 class="text-base font-bold text-mistral-ink flex items-center gap-2">
-          <span>🏛️</span> <span id="gallery-topic-title">Van Gogh Koleksiyonu</span>
+          <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></span> <span id="gallery-topic-title">Van Gogh Koleksiyonu</span>
         </h2>
         <span id="results-count" class="text-xs text-mistral-slate font-mono">Eserler listeleniyor...</span>
       </div>
@@ -172,7 +142,7 @@
       </div>
 
       <div id="empty-state" class="hidden py-16 text-center text-mistral-slate text-sm">
-        <div class="text-4xl mb-2">🖼️</div>
+        <div class="text-4xl mb-2"><svg class="w-6 h-6 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
         <span>Bu arama kriterine uygun görsel bulunamadı. Lütfen başka bir sanatçı veya akım seçin.</span>
       </div>
 
@@ -181,7 +151,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
             <h2 class="text-2xl font-bold text-mistral-ink flex items-center gap-2">
-              <span>🏛️</span> Kişisel Sanat Koleksiyonum
+              <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></span> Kişisel Sanat Koleksiyonum
             </h2>
             <p class="text-mistral-slate text-xs mt-1">
               Beğendiğiniz tabloları sanal sergi salonunuza kaydedin, fırça detaylarını istediğiniz zaman inceleyin.
@@ -196,7 +166,7 @@
           <!-- JS ile kayıtlı eserler -->
         </div>
         <div id="saved-art-empty" class="p-8 text-center rounded-2xl bg-white border border-mistral-hairline text-mistral-stone text-xs">
-          Henüz koleksiyonunuza bir eser eklemediniz. Eser kartlarındaki 🔖 simgesine tıklayarak serginizi oluşturabilirsiniz.
+          Henüz koleksiyonunuza bir eser eklemediniz. Eser kartlarındaki simgesine tıklayarak serginizi oluşturabilirsiniz.
         </div>
       </div>
 
@@ -227,12 +197,10 @@
               </div>
 
               <button onclick="toggleModalSaved()" id="btn-modal-art-save" class="px-3 py-1.5 rounded-xl bg-white hover:bg-mistral-cream border border-mistral-hairline text-xs font-semibold text-mistral-ink transition flex items-center gap-1.5">
-                <span id="modal-art-save-icon">🔖</span> <span id="modal-art-save-text">Koleksiyona Ekle</span>
+                <span id="modal-art-save-icon"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></span> <span id="modal-art-save-text">Koleksiyona Ekle</span>
               </button>
 
-              <button onclick="closeZoomModal()" class="w-9 h-9 rounded-full bg-white hover:bg-mistral-cream-light text-mistral-slate hover:text-mistral-ink font-bold flex items-center justify-center transition border border-mistral-hairline text-sm">
-                ✕
-              </button>
+              <button onclick="closeZoomModal()" class="w-9 h-9 rounded-full bg-white hover:bg-mistral-cream-light text-mistral-slate hover:text-mistral-ink font-bold flex items-center justify-center transition border border-mistral-hairline text-sm"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
             </div>
           </div>
 
@@ -240,11 +208,11 @@
           <div class="relative flex-1 zoom-container bg-black flex items-center justify-center" id="pan-container" onmousedown="startPan(event)" onmousemove="doPan(event)" onmouseup="endPan()" onmouseleave="endPan()" onwheel="handleWheel(event)">
             <img id="modal-zoom-img" src="" class="zoom-img max-w-full max-h-full object-contain pointer-events-none select-none">
             <div class="absolute bottom-4 left-4 pointer-events-none bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-xl text-[11px] text-mistral-slate">
-              💡 İpucu: Fare tekerleğiyle yakınlaşabilir, tıklayıp sürükleyerek fırça darbelerini inceleyebilirsiniz.
+              İpucu: Fare tekerleğiyle yakınlaşabilir, tıklayıp sürükleyerek fırça darbelerini inceleyebilirsiniz.
             </div>
           </div>
 
-          <!-- Eser Acıklaması (yalnızca modalda, kaynak: Met notu / Vikipedi, otomatik TR) -->
+          <!-- Eser Acıklaması (yalnızca modalda; kaynak: Met notu / Vikipedi, otomatik TR) -->
           <div id="modal-desc-box" class="hidden p-4 bg-mistral-cream-light border-t border-mistral-hairline shrink-0 max-h-[28%] overflow-y-auto">
             <p id="modal-art-desc" class="text-xs text-mistral-slate leading-relaxed"></p>
             <span id="modal-art-desc-source" class="block text-[10px] text-mistral-stone mt-2"></span>
@@ -260,7 +228,7 @@
               <span id="modal-art-dims" class="font-mono"></span>
             </div>
             <a id="modal-art-met-link" href="#" target="_blank" rel="noopener noreferrer" class="text-purple-400 hover:underline flex items-center gap-1">
-              <span>🔗</span> The Met Kataloğunda Gör &rarr;
+              <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span> The Met Kataloğunda Gör &rarr;
             </a>
           </div>
 
@@ -271,12 +239,15 @@
       <div id="sanat-toast" class="hidden fixed bottom-6 right-6 py-2.5 px-4 rounded-xl bg-purple-600 text-white font-bold text-xs shadow-2xl transition z-50"></div>
 
       <!-- İstemci Mantığı -->
-  </div>
+  </main>
 
-  <footer class="mt-16 text-center text-xs text-mistral-stone border-t border-mistral-hairline pt-6">
-    <p><a href="https://github.com/melihkarasu/VibeCodedApps" target="_blank" rel="noopener" class="underline hover:text-mistral-ink">VibeCodedApps</a> projesinin parçası • Açık Kaynak Standalone Sürüm • Veriler: <a href="https://www.metmuseum.org/open-access" target="_blank" rel="noopener" class="underline hover:text-mistral-ink">The Metropolitan Museum of Art Open Access</a></p>
+  <div class="sunset-stripe mt-auto"></div>
+  <footer class="bg-mistral-cream border-t border-mistral-beige-deep py-5 px-4 sm:px-6 text-mistral-slate text-xs">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>MK Studio · Zero-Backend Standalone Edition (Veriler yalnızca tarayıcınızda saklanır)</span>
+      <a href="https://github.com/melihkarasu/VibeCodedApps" target="_blank" rel="noopener noreferrer" class="hover:text-mistral-orange transition font-medium">VibeCodedApps Monorepo &rarr;</a>
+    </div>
   </footer>
-
-  <script src="js/app.js?v=20260930d"></script>
+  <script src="js/app.js" defer></script>
 </body>
 </html>
