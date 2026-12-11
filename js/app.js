@@ -9,6 +9,16 @@ if (typeof window.saveAppUserData !== 'function') window.saveAppUserData = async
 };
 
 const ART_DB_APP_ID = 'sanat-galerisi';
+// XSS Prevention: HTML escape utility
+function escapeHtml(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
         const ART_DB_KEY = 'saved_art';
         let savedArtCache = [];
 
@@ -153,7 +163,7 @@ const ART_DB_APP_ID = 'sanat-galerisi';
 
             return `
               <div class="art-card p-4 rounded-3xl bg-white border border-mistral-hairline hover:border-purple-500/50 transition-all duration-300 shadow-xl flex flex-col justify-between group">
-                <div class="cursor-pointer" onclick="openDeepZoomModal(${item.objectID})">
+                <div class="cursor-pointer" data-vibe-onclick="openDeepZoomModal|t:item.objectID">
                   <div class="relative w-full aspect-[4/5] rounded-2xl overflow-hidden mb-3 bg-mistral-canvas shadow-md">
                     <img src="${img}" alt="${item.title}" loading="lazy" class="w-full h-full object-cover transition-transform duration-500">
                     <div class="absolute inset-0 bg-white from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-3">
@@ -169,10 +179,10 @@ const ART_DB_APP_ID = 'sanat-galerisi';
                 </div>
 
                 <div class="pt-3 border-t border-mistral-hairline flex items-center justify-between mt-3">
-                  <button onclick="openDeepZoomModal(${item.objectID})" class="text-xs text-purple-400 hover:text-purple-300 font-semibold transition">
+                  <button data-vibe-onclick="openDeepZoomModal|t:item.objectID" class="text-xs text-purple-400 hover:text-purple-300 font-semibold transition">
                     Detayları Gör &rarr;
                   </button>
-                  <button onclick="quickSaveArt(${item.objectID}, '${item.title.replace(/'/g, "\\\\'")}', '${artist.replace(/'/g, "\\\\'")}', '${img}', '${date}')" class="text-xs text-mistral-slate hover:text-amber-400 transition p-1" title="Koleksiyonuma Kaydet"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button>
+                  <button data-vibe-onclick="quickSaveArt|n:${item.objectID}|t:${item.title}|t:${artist}|t:${img}|t:${date}" class="text-xs text-mistral-slate hover:text-amber-400 transition p-1" title="Koleksiyonuma Kaydet"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button>
                 </div>
               </div>
             `;
@@ -375,13 +385,13 @@ const ART_DB_APP_ID = 'sanat-galerisi';
           empty.classList.add('hidden');
           grid.innerHTML = list.map(item => `
             <div class="p-3 rounded-2xl bg-white border border-mistral-hairline hover:border-purple-500/40 transition flex items-center gap-3">
-              <img src="${item.img}" class="w-14 h-16 rounded-xl object-cover shrink-0 cursor-pointer shadow" onclick="openDeepZoomModal(${item.id})">
+              <img src="${item.img}" class="w-14 h-16 rounded-xl object-cover shrink-0 cursor-pointer shadow" data-vibe-onclick="openDeepZoomModal|t:item.id">
               <div class="flex-1 min-w-0">
-                <h4 class="font-bold text-xs text-mistral-ink truncate cursor-pointer hover:text-purple-400" onclick="openDeepZoomModal(${item.id})">${item.title}</h4>
+                <h4 class="font-bold text-xs text-mistral-ink truncate cursor-pointer hover:text-purple-400" data-vibe-onclick="openDeepZoomModal|t:item.id">${item.title}</h4>
                 <p class="text-[10px] text-purple-400 truncate">${item.artist}</p>
                 <span class="text-[9px] text-mistral-stone font-mono">${item.date}</span>
               </div>
-              <button onclick="removeSavedArt(${item.id})" class="text-xs text-mistral-stone hover:text-rose-400 p-1 transition" title="Sil"><svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+              <button data-vibe-onclick="removeSavedArt|t:item.id" class="text-xs text-mistral-stone hover:text-rose-400 p-1 transition" title="Sil"><svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
             </div>
           `).join('');
         }
@@ -414,3 +424,6 @@ const ART_DB_APP_ID = 'sanat-galerisi';
           fetchArtworks('Van Gogh', 'artist');
           loadSavedArtFromDb();
         });
+window.openDeepZoomModal = openDeepZoomModal;
+window.quickSaveArt = quickSaveArt;
+window.removeSavedArt = removeSavedArt;
