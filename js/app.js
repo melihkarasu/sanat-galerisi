@@ -22,12 +22,16 @@ function escapeHtml(str) {
         const ART_DB_KEY = 'saved_art';
         let savedArtCache = [];
 
+        function isSanatStandalone() {
+          return Boolean((window.VibeRuntime && window.VibeRuntime.isStandalone) || window.__VIBE_STANDALONE__ === true);
+        }
+
         function getAuthHeader() {
           const t = (typeof localStorage !== 'undefined' && localStorage.getItem('vibe_token')) || '';
           return t ? { 'Authorization': 'Bearer ' + t } : {};
         }
 
-        // Eski localStorage koleksiyonunu bir kez veritabanına tasir (kural: monorepoda localStorage kullanılmaz)
+        // Eski localStorage koleksiyonunu bir kez aktif depoya taşır
         async function migrateLegacyArt() {
           try {
             const legacyRaw = localStorage.getItem('vibe_saved_art');
@@ -35,17 +39,29 @@ function escapeHtml(str) {
             let legacy;
             try { legacy = JSON.parse(legacyRaw); } catch(e2) { localStorage.removeItem('vibe_saved_art'); return; }
             if (Array.isArray(legacy) && legacy.length > 0 && savedArtCache.length === 0) {
-              savedArtCache = legacy;
-              renderSavedArt();
-              const ok = await persistSavedArtToDb();
-              if (ok) localStorage.removeItem('vibe_saved_art'); // yerel kopya yalnızca DB'ye yazıldıysa silinir
+              const ok = await persistSavedArtToDb(legacy);
+              if (ok) {
+                savedArtCache = legacy;
+                localStorage.removeItem('vibe_saved_art');
+              }
             } else {
-              localStorage.removeItem('vibe_saved_art'); // DB dolu ya da legacy boş: yerel kopya gereksiz
+              localStorage.removeItem('vibe_saved_art');
             }
           } catch(e) {}
         }
 
         async function loadSavedArtFromDb() {
+          if (isSanatStandalone()) {
+            try {
+              const stored = window.VibeRuntime && window.VibeRuntime.storage
+                ? window.VibeRuntime.storage.get(ART_DB_APP_ID, ART_DB_KEY, null)
+                : JSON.parse(localStorage.getItem('vibe_sa:' + ART_DB_APP_ID + ':' + ART_DB_KEY) || 'null');
+              savedArtCache = Array.isArray(stored) ? stored : [];
+              await migrateLegacyArt();
+            } catch(e) { savedArtCache = []; }
+            renderSavedArt();
+            return;
+          }
           try {
             const res = await fetch('/api/user-data/' + ART_DB_APP_ID, { headers: getAuthHeader(), credentials: 'include' });
             if (res.ok) {
@@ -61,19 +77,36 @@ function escapeHtml(str) {
           renderSavedArt();
         }
 
-        async function persistSavedArtToDb() {
+        async function persistSavedArtToDb(listOverride) {
+          const payload = Array.isArray(listOverride) ? listOverride : savedArtCache;
+          if (isSanatStandalone()) {
+            try {
+              if (window.VibeRuntime && window.VibeRuntime.storage) {
+                const ok = await window.VibeRuntime.storage.set(ART_DB_APP_ID, ART_DB_KEY, payload);
+                if (!ok) { showToast('Tarayıcı depolama alanı dolu veya yazılamıyor.'); return false; }
+                return true;
+              }
+              localStorage.setItem('vibe_sa:' + ART_DB_APP_ID + ':' + ART_DB_KEY, JSON.stringify(payload));
+              return true;
+            } catch(e) {
+              showToast('Tarayıcı depolama alanı dolu veya yazılamıyor.');
+              return false;
+            }
+          }
           try {
             const res = await fetch('/api/user-data/' + ART_DB_APP_ID, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json', ...getAuthHeader() },
               credentials: 'include',
-              body: JSON.stringify({ key: ART_DB_KEY, value: savedArtCache })
+              body: JSON.stringify({ key: ART_DB_KEY, value: payload })
             });
             if (res.status === 401) { showToast('Koleksiyonunuzun kaydedilmesi için giriş yapmanız gerekiyor.'); return false; }
-            if (!res.ok) return false;
+            if (res.status === 413) { showToast('Koleksiyon boyutu sunucu sınırını (16 KB) aşıyor.'); return false; }
+            if (!res.ok) { showToast('Sunucuya kaydedilemedi (HTTP ' + res.status + ').'); return false; }
             return true;
           } catch(e) {
             console.error('[Sanat] Veritabanına kaydedilemedi:', e.message);
+            showToast('Sunucuya ulaşılamadı. Bağlantınızı kontrol edin.');
             return false;
           }
         }
@@ -133,7 +166,7 @@ function escapeHtml(str) {
         function showLoading(show) {
           document.getElementById('loading-spinner').className = show ? 'py-16 text-center text-mistral-slate text-sm flex flex-col items-center gap-3' : 'hidden';
           if (show) {
-            document.getElementById('artworks-grid').innerHTML = '';
+            document.getElementById('artworks-grid').replaceChildren();
             document.getElementById('empty-state').classList.add('hidden');
             document.getElementById('results-count').innerText = 'Arşiv taranıyor...';
           }
@@ -147,7 +180,7 @@ function escapeHtml(str) {
           const emptyEl = document.getElementById('empty-state');
 
           if (!list || list.length === 0) {
-            grid.innerHTML = '';
+            grid.replaceChildren();
             countEl.innerText = '0 eser bulundu';
             emptyEl.classList.remove('hidden');
             return;
@@ -156,14 +189,14 @@ function escapeHtml(str) {
           emptyEl.classList.add('hidden');
           countEl.innerText = `${list.length} başyapıt sergileniyor`;
 
-          grid.innerHTML = list.map(item => {
+          window.vibeSetHTML(grid, list.map(item => {
             const img = item.primaryImageSmall || item.primaryImage;
             const artist = item.artistDisplayName || 'Anonim Sanatçı';
             const date = item.objectDate || '';
 
             return `
               <div class="art-card p-4 rounded-3xl bg-white border border-mistral-hairline hover:border-purple-500/50 transition-all duration-300 shadow-xl flex flex-col justify-between group">
-                <div class="cursor-pointer" data-vibe-onclick="openDeepZoomModal|t:item.objectID">
+                <div class="cursor-pointer" data-vibe-onclick="openDeepZoomModal|n:${Number(item.objectID)}">
                   <div class="relative w-full aspect-[4/5] rounded-2xl overflow-hidden mb-3 bg-mistral-canvas shadow-md">
                     <img src="${img}" alt="${item.title}" loading="lazy" class="w-full h-full object-cover transition-transform duration-500">
                     <div class="absolute inset-0 bg-white from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-3">
@@ -179,14 +212,14 @@ function escapeHtml(str) {
                 </div>
 
                 <div class="pt-3 border-t border-mistral-hairline flex items-center justify-between mt-3">
-                  <button data-vibe-onclick="openDeepZoomModal|t:item.objectID" class="text-xs text-purple-400 hover:text-purple-300 font-semibold transition">
+                  <button data-vibe-onclick="openDeepZoomModal|n:${Number(item.objectID)}" class="text-xs text-purple-400 hover:text-purple-300 font-semibold transition">
                     Detayları Gör &rarr;
                   </button>
                   <button data-vibe-onclick="quickSaveArt|n:${item.objectID}|t:${item.title}|t:${artist}|t:${img}|t:${date}" class="text-xs text-mistral-slate hover:text-amber-400 transition p-1" title="Koleksiyonuma Kaydet"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button>
                 </div>
               </div>
             `;
-          }).join('');
+          }).join(''));
         }
 
         // 3. Derin Yakınlaştırma (Deep Zoom & Pan Modal)
@@ -377,39 +410,56 @@ function escapeHtml(str) {
           const list = getSavedArt();
 
           if (list.length === 0) {
-            grid.innerHTML = '';
+            grid.replaceChildren();
             empty.classList.remove('hidden');
             return;
           }
 
           empty.classList.add('hidden');
-          grid.innerHTML = list.map(item => `
+          window.vibeSetHTML(grid, list.map(item => `
             <div class="p-3 rounded-2xl bg-white border border-mistral-hairline hover:border-purple-500/40 transition flex items-center gap-3">
-              <img src="${item.img}" class="w-14 h-16 rounded-xl object-cover shrink-0 cursor-pointer shadow" data-vibe-onclick="openDeepZoomModal|t:item.id">
+              <img src="${escapeHtml(item.img)}" class="w-14 h-16 rounded-xl object-cover shrink-0 cursor-pointer shadow" data-vibe-onclick="openDeepZoomModal|n:${Number(item.id)}">
               <div class="flex-1 min-w-0">
-                <h4 class="font-bold text-xs text-mistral-ink truncate cursor-pointer hover:text-purple-400" data-vibe-onclick="openDeepZoomModal|t:item.id">${item.title}</h4>
-                <p class="text-[10px] text-purple-400 truncate">${item.artist}</p>
-                <span class="text-[9px] text-mistral-stone font-mono">${item.date}</span>
+                <h4 class="font-bold text-xs text-mistral-ink truncate cursor-pointer hover:text-purple-400" data-vibe-onclick="openDeepZoomModal|n:${Number(item.id)}">${escapeHtml(item.title)}</h4>
+                <p class="text-[10px] text-purple-400 truncate">${escapeHtml(item.artist)}</p>
+                <span class="text-[9px] text-mistral-stone font-mono">${escapeHtml(item.date)}</span>
               </div>
-              <button data-vibe-onclick="removeSavedArt|t:item.id" class="text-xs text-mistral-stone hover:text-rose-400 p-1 transition" title="Sil"><svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+              <button data-vibe-onclick="removeSavedArt|n:${Number(item.id)}" class="text-xs text-mistral-stone hover:text-rose-400 p-1 transition" title="Sil"><svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
             </div>
-          `).join('');
+          `).join(''));
         }
 
-        function removeSavedArt(id) {
-          let list = getSavedArt();
-          savedArtCache = list.filter(a => a.id !== id);
+        async function removeSavedArt(id) {
+          const next = getSavedArt().filter(a => a.id !== id);
+          const ok = await persistSavedArtToDb(next);
+          if (!ok) return;
+          savedArtCache = next;
           renderSavedArt();
-          persistSavedArtToDb();
         }
 
         async function clearAllSavedArt() {
-          if (!confirm('Tüm koleksiyonunuzu silmek istediğinize emin misiniz?')) return;
-          savedArtCache = [];
-          renderSavedArt();
+          if (savedArtCache.length === 0) return;
+          const okConfirm = window.VibeRuntime && window.VibeRuntime.confirm
+            ? await window.VibeRuntime.confirm('Tüm koleksiyonunuzu silmek istediğinize emin misiniz?', { title: 'Koleksiyonu Temizle', confirmLabel: 'Tümünü Sil' })
+            : false;
+          if (!okConfirm) return;
+          if (isSanatStandalone()) {
+            if (window.VibeRuntime && window.VibeRuntime.storage) await window.VibeRuntime.storage.remove(ART_DB_APP_ID, ART_DB_KEY);
+            else localStorage.removeItem('vibe_sa:' + ART_DB_APP_ID + ':' + ART_DB_KEY);
+            savedArtCache = [];
+            renderSavedArt();
+            showToast('Koleksiyon temizlendi.');
+            return;
+          }
           try {
-            await fetch('/api/user-data/' + ART_DB_APP_ID + '/' + ART_DB_KEY, { method: 'DELETE', headers: getAuthHeader(), credentials: 'include' });
-          } catch(e) {}
+            const res = await fetch('/api/user-data/' + ART_DB_APP_ID + '/' + ART_DB_KEY, { method: 'DELETE', headers: getAuthHeader(), credentials: 'include' });
+            if (!res.ok) { showToast('Koleksiyon sunucuda temizlenemedi (HTTP ' + res.status + ').'); return; }
+            savedArtCache = [];
+            renderSavedArt();
+            showToast('Koleksiyon temizlendi.');
+          } catch(e) {
+            showToast('Sunucuya ulaşılamadı. Koleksiyon temizlenemedi.');
+          }
         }
 
         function showToast(msg) {
