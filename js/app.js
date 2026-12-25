@@ -198,7 +198,7 @@ function escapeHtml(str) {
               <div class="art-card p-4 rounded-3xl bg-white border border-mistral-hairline hover:border-purple-500/50 transition-all duration-300 shadow-xl flex flex-col justify-between group">
                 <div class="cursor-pointer" data-vibe-onclick="openDeepZoomModal|n:${Number(item.objectID)}">
                   <div class="relative w-full aspect-[4/5] rounded-2xl overflow-hidden mb-3 bg-mistral-canvas shadow-md">
-                    <img src="${img}" alt="${item.title}" loading="lazy" class="w-full h-full object-cover transition-transform duration-500">
+                    <img src="${/^https?:\/\//i.test(String(img || '')) ? escapeHtml(img) : ''}" alt="${escapeHtml(item.title)}" loading="lazy" class="w-full h-full object-cover transition-transform duration-500">
                     <div class="absolute inset-0 bg-white from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-3">
                       <span class="text-mistral-ink text-xs font-semibold flex items-center gap-1.5">
                         <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span> Derin İncele
@@ -206,16 +206,16 @@ function escapeHtml(str) {
                     </div>
                   </div>
 
-                  <h3 class="font-bold text-sm text-mistral-ink group-hover:text-purple-400 transition truncate">${item.title}</h3>
-                  <p class="text-xs text-purple-400/90 font-medium truncate mt-0.5">${artist}</p>
-                  <p class="text-[11px] text-mistral-slate font-mono mt-0.5 truncate">${date || item.medium || 'The Met'}</p>
+                  <h3 class="font-bold text-sm text-mistral-ink group-hover:text-purple-400 transition truncate">${escapeHtml(item.title)}</h3>
+                  <p class="text-xs text-purple-400/90 font-medium truncate mt-0.5">${escapeHtml(artist)}</p>
+                  <p class="text-[11px] text-mistral-slate font-mono mt-0.5 truncate">${escapeHtml(date || item.medium || 'The Met')}</p>
                 </div>
 
                 <div class="pt-3 border-t border-mistral-hairline flex items-center justify-between mt-3">
                   <button data-vibe-onclick="openDeepZoomModal|n:${Number(item.objectID)}" class="text-xs text-purple-400 hover:text-purple-300 font-semibold transition">
                     Detayları Gör &rarr;
                   </button>
-                  <button data-vibe-onclick="quickSaveArt|n:${item.objectID}|t:${item.title}|t:${artist}|t:${img}|t:${date}" class="text-xs text-mistral-slate hover:text-amber-400 transition p-1" title="Koleksiyonuma Kaydet"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button>
+                  <button data-vibe-onclick="quickSaveArt|n:${Number(item.objectID)}|${window.vibeEncodeToken(item.title)}|${window.vibeEncodeToken(artist)}|${window.vibeEncodeToken(img)}|${window.vibeEncodeToken(date)}" class="text-xs text-mistral-slate hover:text-amber-400 transition p-1" title="Koleksiyonuma Kaydet"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button>
                 </div>
               </div>
             `;
